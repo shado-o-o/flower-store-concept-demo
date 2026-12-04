@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر ورد | Flower Store - Concept Demo</title>
+<meta name="description" content="نموذج تصميم مفهومي لمتجر ورد إلكتروني: واجهة مرتبة بالأقسام، طلب سريع من صفحة المنتج، منتجات تكميلية، فروع على الخريطة، عربي وإنجليزي.">
+<meta property="og:title" content="Flower Store - Concept Demo">
+<meta property="og:description" content="Concept front-end demo of a flower store redesign (AR/EN).">
+<meta property="og:type" content="website">
+<link rel="canonical" href="./">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"Flower Store (concept demo)","description":"Concept demo, not a real store."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#c2185b;--rose-d:#8e1244;--blush:#fde8ef;--cream:#fffaf6;--green:#2e7d5b;--ink:#2b1d24;--mut:#7a6670;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+.concept{background:#2b1d24;color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px #0001}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 16px}
+.logo{font-weight:800;font-size:22px;color:var(--rose)}
+.logo span{color:var(--green)}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-weight:600}
+nav a:hover{color:var(--rose)}
+.lang{background:var(--blush);color:var(--rose-d);padding:6px 14px;border-radius:99px;font-weight:700}
+.hero{max-width:1180px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.banner{border-radius:var(--r);padding:36px;color:#fff;display:flex;flex-direction:column;justify-content:center;min-height:230px;position:relative;overflow:hidden}
+.b1{background:linear-gradient(120deg,#c2185b,#f06292);min-height:420px}
+.b1 h1{font-size:clamp(26px,4vw,44px);line-height:1.25;margin-bottom:10px}
+.b1 p{max-width:420px;margin-bottom:18px;opacity:.95}
+.b1 svg{position:absolute;inset-inline-end:-20px;bottom:-20px;width:300px;opacity:.9}
+.b2{background:linear-gradient(120deg,#2e7d5b,#6fbf9a)}
+.b3{background:linear-gradient(120deg,#6a1b9a,#ba68c8)}
+.banner h3{font-size:22px}
+.side{display:grid;gap:16px}
+.btn{display:inline-block;background:#fff;color:var(--rose-d);font-weight:800;padding:10px 22px;border-radius:99px;width:fit-content}
+.btn.pri{background:var(--rose);color:#fff}
+.btn.pri:hover{background:var(--rose-d)}
+.perks{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.perk{background:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 2px 10px #0000000d}
+section{max-width:1180px;margin:44px auto;padding:0 16px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:#fff;border-radius:var(--r);padding:18px 8px;text-align:center;font-weight:700;box-shadow:0 2px 10px #0000000d;transition:.2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 8px 20px #c2185b26}
+.cat svg{width:64px;height:64px;display:block;margin:0 auto 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#fff;padding:7px 16px;border-radius:99px;font-weight:700;color:var(--mut);box-shadow:0 1px 6px #0000000f}
+.tab.on{background:var(--rose);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 12px #0000000f;display:flex;flex-direction:column}
+.card .img{aspect-ratio:1;display:grid;place-items:center}
+.card .img svg{width:70%}
+.card .in{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h4{font-size:16px}
+.price{color:var(--rose);font-weight:800;font-size:18px}
+.card .btn{margin-top:auto;text-align:center;width:100%}
+.occ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.occ a{border-radius:var(--r);padding:30px 22px;color:#fff;font-weight:800;font-size:20px;min-height:130px;display:flex;align-items:flex-end}
+.branches{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.bl{display:grid;gap:10px;align-content:start}
+.br{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px #0000000d;cursor:pointer;border:2px solid transparent}
+.br.on{border-color:var(--rose)}
+.br small{color:var(--mut)}
+iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var(--r)}
+footer{background:#2b1d24;color:#d9c9d0;padding:30px 16px;text-align:center;font-size:14px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:94vh;overflow:auto;display:grid;grid-template-columns:1fr 1.2fr;position:relative}
+.box .pimg{display:grid;place-items:center;min-height:300px}
+.box .pimg svg{width:75%}
+.pinfo{padding:24px;display:flex;flex-direction:column;gap:10px}
+.x{position:absolute;top:10px;inset-inline-start:12px;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 2px 8px #0003}
+.addons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ad{display:flex;gap:8px;align-items:center;background:var(--cream);border-radius:12px;padding:8px 10px;font-size:14px;cursor:pointer;border:2px solid transparent}
+.ad:has(input:checked){border-color:var(--rose);background:var(--blush)}
+.ad b{margin-inline-start:auto;color:var(--rose)}
+.form{display:grid;gap:8px;background:var(--blush);border-radius:14px;padding:14px}
+input[type=text],input[type=tel],textarea{font-family:inherit;padding:10px 12px;border:1px solid #e5cdd6;border-radius:10px;width:100%;font-size:15px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.ok{display:none;background:#e6f4ec;color:#1f6b46;padding:12px;border-radius:12px;font-weight:700;text-align:center}
+.note{font-size:12px;color:var(--mut)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}.b1{min-height:300px}.side{grid-template-columns:1fr 1fr}
+.perks{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}.occ{grid-template-columns:1fr}.branches{grid-template-columns:1fr}
+.box{grid-template-columns:1fr}nav{display:none}.lang{margin-inline-start:auto}.b1 svg{width:190px}
+}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept"></div>
+<header><div class="bar"><a class="logo" href="#">ورد<span>ة</span> <small style="font-size:13px;color:var(--mut);font-weight:600" data-i="logo2"></small></a>
+<nav><a href="#cats" data-i="n1"></a><a href="#best" data-i="n2"></a><a href="#occ" data-i="n3"></a><a href="#branches" data-i="n4"></a></nav>
+<button class="lang" id="lang">English</button></div></header>
+
+<div class="hero">
+ <div class="banner b1"><h1 data-i="h1"></h1><p data-i="h1p"></p><a href="#best" class="btn" data-i="shop"></a><div id="heroFlower"></div></div>
+ <div class="side">
+  <div class="banner b2"><h3 data-i="b2"></h3><a href="#occ" class="btn" style="margin-top:10px" data-i="more"></a></div>
+  <div class="banner b3"><h3 data-i="b3"></h3><a href="#best" class="btn" style="margin-top:10px" data-i="more"></a></div>
+ </div>
+</div>
+<div class="perks"><div class="perk" data-i="p1"></div><div class="perk" data-i="p2"></div><div class="perk" data-i="p3"></div><div class="perk" data-i="p4"></div></div>
+
+<section id="cats"><h2 data-i="catT"></h2><p class="sub" data-i="catS"></p><div class="cats" id="catGrid"></div></section>
+<section id="best"><h2 data-i="bestT"></h2><p class="sub" data-i="bestS"></p><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section id="occ"><h2 data-i="occT"></h2><p class="sub" data-i="occS"></p><div class="occ" id="occGrid"></div></section>
+<section id="branches"><h2 data-i="brT"></h2><p class="sub" data-i="brS"></p>
+ <div class="branches"><div class="bl" id="brList"></div><div><iframe id="map" title="map" loading="lazy"></iframe></div></div></section>
+<footer><div data-i="foot"></div></footer>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<script>
+const T={
+ar:{concept:"نموذج تصميم مفهومي (Concept Demo) لإعادة تصميم متجر ورد، وليس متجرًا فعليًا ولا مرتبطًا بأي عميل. المنتجات والأسعار والفروع أمثلة.",logo2:"نموذج مفهومي",n1:"الأقسام",n2:"الأكثر مبيعًا",n3:"المناسبات",n4:"الفروع",
+h1:"ورد طبيعي يوصل في نفس اليوم",h1p:"اختر الباقة، أضف هدية تكميلية، واطلب مباشرة من صفحة المنتج في خطوة واحدة.",shop:"تسوق الآن",more:"اكتشف",b2:"هدايا مع الورد: شوكولاتة وبالونات",b3:"باقات الأعراس والمناسبات",
+p1:"توصيل سريع",p2:"طلب في خطوة واحدة",p3:"ورد طازج يوميًا",p4:"بطاقة إهداء مجانية",
+catT:"تسوق حسب القسم",catS:"أقسام مرتبة لتصل لما تريد بسرعة",bestT:"الأكثر مبيعًا",bestS:"اضغط على أي منتج لتطلبه مباشرة",all:"الكل",
+occT:"حسب المناسبة",occS:"تصميمات جاهزة لكل مناسبة",brT:"فروعنا",brS:"اضغط على الفرع لعرضه على الخريطة (مواقع تجريبية)",
+foot:"© نموذج مفهومي لأغراض العرض فقط. الأسماء والأسعار والفروع أمثلة.",
+order:"اطلب الآن",name:"الاسم",phone:"رقم الجوال",msg:"رسالة على بطاقة الإهداء (اختياري)",addons:"أضف منتجات تكميلية",total:"الإجمالي",
+send:"تأكيد الطلب",done:"تم استلام الطلب التجريبي. في المتجر الحقيقي سنتصل بك لتأكيد العنوان، بدون خطوات اختيار موقع إضافية.",cur:"ر.س",
+note:"الدفع عند الاستلام. هذا نموذج تجريبي ولا يرسل بيانات.",qo:"طلب سريع بدون المرور بالسلة",
+c:{bouquet:"بوكيهات",rose:"ورد جوري",box:"بوكس ورد",plant:"نباتات",gift:"هدايا",wedding:"أعراس"},
+occ:{bday:"أعياد الميلاد",wed:"الأعراس والخطوبة",grad:"التخرج والنجاح"},
+p:{p1:"بوكيه جوري أحمر",p2:"بوكس ورد وردي",p3:"باقة ربيع مشكلة",p4:"ورد أبيض فاخر",p5:"بوكيه تيوليب",p6:"نبتة زينة مع إناء",p7:"بوكس هدية فاخر",p8:"تنسيق عروس"},
+ad:{choc:"شوكولاتة",ball:"بالونات",card:"بطاقة إهداء",vase:"إناء زجاج"},
+br:[["فرع الرياض - العليا","شارع العليا"],["فرع جدة - التحلية","شارع التحلية"],["فرع الدمام - الكورنيش","طريق الكورنيش"]]},
+en:{concept:"Concept demo of a flower store redesign. Not a real store and not tied to any client. Products, prices and branches are samples.",logo2:"concept demo",n1:"Categories",n2:"Best sellers",n3:"Occasions",n4:"Branches",
+h1:"Fresh flowers, delivered the same day",h1p:"Pick a bouquet, add a gift, and order straight from the product page in one step.",shop:"Shop now",more:"Explore",b2:"Gifts with flowers: chocolate and balloons",b3:"Wedding and event bouquets",
+p1:"Fast delivery",p2:"One-step ordering",p3:"Fresh every day",p4:"Free gift card",
+catT:"Shop by category",catS:"Clear sections so you find what you want fast",bestT:"Best sellers",bestS:"Tap any product to order it directly",all:"All",
+occT:"By occasion",occS:"Ready designs for every occasion",brT:"Our branches",brS:"Tap a branch to see it on the map (sample locations)",
+foot:"© Concept demo for presentation only. Names, prices and branches are samples.",
+order:"Order now",name:"Name",phone:"Mobile number",msg:"Gift card message (optional)",addons:"Add complementary items",total:"Total",
+send:"Confirm order",done:"Demo order received. In a real store we would call you to confirm the address, with no extra location-picking steps.",cur:"SAR",
+note:"Cash on delivery. This is a demo and sends no data.",qo:"Quick order, no cart detour",
+c:{bouquet:"Bouquets",rose:"Roses",box:"Flower boxes",plant:"Plants",gift:"Gifts",wedding:"Weddings"},
+occ:{bday:"Birthdays",wed:"Weddings & engagements",grad:"Graduation & success"},
+p:{p1:"Red rose bouquet",p2:"Pink flower box",p3:"Mixed spring bouquet",p4:"Luxury white flowers",p5:"Tulip bouquet",p6:"Potted plant",p7:"Premium gift box",p8:"Bridal arrangement"},
+ad:{choc:"Chocolate",ball:"Balloons",card:"Gift card",vase:"Glass vase"},
+br:[["Riyadh - Olaya","Olaya Street"],["Jeddah - Tahlia","Tahlia Street"],["Dammam - Corniche","Corniche Road"]]}
+};
+const prods=[
+{id:"p1",c:"rose",price:149,col:"#d32f2f",bg:"#fde8e8"},{id:"p2",c:"box",price:189,col:"#ec407a",bg:"#fde8ef"},
+{id:"p3",c:"bouquet",price:129,col:"#ffb300",bg:"#fff6dd"},{id:"p4",c:"wedding",price:249,col:"#f5f5f5",bg:"#eef3f1"},
+{id:"p5",c:"bouquet",price:119,col:"#ab47bc",bg:"#f5e8f8"},{id:"p6",c:"plant",price:79,col:"#43a047",bg:"#e6f4ea"},
+{id:"p7",c:"gift",price:219,col:"#ff7043",bg:"#ffeee6"},{id:"p8",c:"wedding",price:329,col:"#f8bbd0",bg:"#fff0f4"}];
+const addons=[["choc",35],["ball",25],["card",10],["vase",30]];
+const branches=[[24.6937,46.6853],[21.5433,39.1728],[26.4207,50.0888]];
+const catOrder=["bouquet","rose","box","plant","gift","wedding"];
+const catCol={bouquet:"#ffb300",rose:"#d32f2f",box:"#ec407a",plant:"#43a047",gift:"#ff7043",wedding:"#f8bbd0"};
+let L="ar",cat="all";
+function flower(col,n=7){let p="";for(let i=0;i<n;i++){p+=`<ellipse cx="100" cy="58" rx="19" ry="38" fill="${col}" transform="rotate(${i*360/n} 100 100)" opacity=".92"/>`}
+return `<svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 110V250" stroke="#2e7d5b" stroke-width="7" stroke-linecap="round"/><path d="M100 190c-30-5-45-25-45-40 28 2 44 18 45 40zM100 215c28-4 42-22 44-36-26 0-42 14-44 36z" fill="#43a047"/>${p}<circle cx="100" cy="100" r="17" fill="#ffd54f"/></svg>`}
+const $=s=>document.querySelector(s);
+function fmt(n){return n+" "+T[L].cur}
+function render(){
+ const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+ $("#lang").textContent=L=="ar"?"English":"العربية";
+ $("#heroFlower").innerHTML=flower("#fff",9);
+ $("#catGrid").innerHTML=catOrder.map(c=>`<a class="cat" href="#best" onclick="setCat('${c}')">${flower(catCol[c],6)}${t.c[c]}</a>`).join("");
+ $("#tabs").innerHTML=["all",...catOrder].map(c=>`<button class="tab ${c==cat?"on":""}" onclick="setCat('${c}')">${c=="all"?t.all:t.c[c]}</button>`).join("");
+ $("#grid").innerHTML=prods.filter(p=>cat=="all"||p.c==cat).map(p=>`<div class="card"><div class="img" style="background:${p.bg}" loading="lazy">${flower(p.col)}</div><div class="in"><h4>${t.p[p.id]}</h4><div class="price">${fmt(p.price)}</div><button class="btn pri" onclick="openP('${p.id}')">${t.order}</button></div></div>`).join("");
+ const oc=[["bday","#ef6c00,#ffb74d"],["wed","#ad1457,#f48fb1"],["grad","#1565c0,#64b5f6"]];
+ $("#occGrid").innerHTML=oc.map(o=>`<a href="#best" style="background:linear-gradient(120deg,${o[1]})">${t.occ[o[0]]}</a>`).join("");
+ $("#brList").innerHTML=t.br.map((b,i)=>`<div class="br ${i==cur?"on":""}" onclick="setBr(${i})"><b>${b[0]}</b><br><small>${b[1]}</small></div>`).join("");
+ setMap();
+ if(openId)openP(openId,true);
+}
+let cur=0,openId=null;
+function setMap(){const [a,b]=branches[cur];$("#map").src=`https://www.openstreetmap.org/export/embed.html?bbox=${b-.02},${a-.012},${b+.02},${a+.012}&layer=mapnik&marker=${a},${b}`}
+function setBr(i){cur=i;render()}
+function setCat(c){cat=c;render()}
+function openP(id,keep){
+ const t=T[L],p=prods.find(x=>x.id==id);openId=id;
+ const checked=keep?[...document.querySelectorAll(".ad input:checked")].map(x=>x.value):[];
+ $("#box").innerHTML=`<button class="x" onclick="closeP()" aria-label="close">×</button>
+ <div class="pimg" style="background:${p.bg}">${flower(p.col,8)}</div>
+ <div class="pinfo"><h2 style="margin:0">${t.p[id]}</h2><div class="price" style="font-size:22px">${fmt(p.price)}</div><div class="note">${t.qo}</div>
+ <b>${t.addons}</b><div class="addons">${addons.map(a=>`<label class="ad"><input type="checkbox" value="${a[0]}" data-p="${a[1]}" ${checked.includes(a[0])?"checked":""} onchange="tot(${p.price})">${t.ad[a[0]]}<b>+${a[1]}</b></label>`).join("")}</div>
+ <form class="form" onsubmit="return done(event)"><input type="text" required placeholder="${t.name}"><input type="tel" required placeholder="${t.phone}" inputmode="tel"><textarea rows="2" placeholder="${t.msg}"></textarea>
+ <div class="total"><span>${t.total}</span><span id="tot">${fmt(p.price)}</span></div><button class="btn pri" style="width:100%;padding:12px">${t.send}</button><div class="note">${t.note}</div></form>
+ <div class="ok" id="ok">${t.done}</div></div>`;
+ $("#modal").classList.add("on");tot(p.price);
+}
+function tot(base){let s=base;document.querySelectorAll(".ad input:checked").forEach(i=>s+=+i.dataset.p);$("#tot").textContent=fmt(s)}
+function done(e){e.preventDefault();e.target.style.display="none";$("#ok").style.display="block";return false}
+function closeP(){openId=null;$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id=="modal")closeP()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeP()});
+$("#lang").onclick=()=>{L=L=="ar"?"en":"ar";render()};
+render();
+</script>
+</body>
+</html>
